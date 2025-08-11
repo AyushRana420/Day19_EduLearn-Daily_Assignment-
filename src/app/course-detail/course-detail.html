@@ -1,0 +1,21 @@
+<div style="flex:1;border:1px solid #ddd;padding:12px;border-radius:8px">
+    <h3>Course Details</h3>
+
+    <div *ngIf="course; else noSelection">
+        <div style="margin-bottom:8px">
+            <label><strong>Title:</strong></label>
+            <!-- Two-way binding on the title -->
+            <input [(ngModel)]="course.title" />
+        </div>
+
+        <div style="margin-bottom:8px"><strong>Instructor:</strong> {{ course.instructor }}</div>
+        <div style="margin-bottom:8px"><strong>Duration:</strong> {{ course.duration }}</div>
+        <div><strong>Description:</strong>
+            <p>{{ course.description }}</p>
+        </div>
+    </div>
+
+    <ng-template #noSelection>
+        <div style="color:#666">Select a course from the list to view details.</div>
+    </ng-template>
+</div>
